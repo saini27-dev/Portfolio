@@ -45,9 +45,9 @@ import mmduLogo from "./assets/education_logo/MMDU_logo.jpg";
 
 // Project Section Logo's
 
-import driveShareLogo from "./assets/work_logo/drive_share.png";
-import GDConnectLogo from "./assets/work_logo/GD_Connect.png";
-import currencyConvertorLogo from "./assets/work_logo/currency_convertor.png";
+import chatApplicationLogo from "./assets/work_logo/GD_Connect.png";
+import movieBookingLogo from "./assets/work_logo/movie_rec.png";
+import smartReminderLogo from "./assets/work_logo/task_rem.png";
 
 
 export const SkillsInfo = [
@@ -186,38 +186,53 @@ export const education = [
 export const projects = [
   {
     id: 0,
-    title: "DriveShare",
+    title: "Real-Time Peer-to-Peer Chat Application",
     description:
-      "Engineered a full-stack peer-to-peer car rental platform using the MERN stack, allowing registered users to list their personal vehicles for rent and others to book them.",
-    image: driveShareLogo,
+      "A full-stack MERN chat application that enables registered users to communicate in real time using Socket.io, secure JWT and bcrypt authentication, protected routes, and RESTful APIs for profiles and messages.",
+    image: chatApplicationLogo,
     tags: [
       "React JS",
-      "Node.js",
+      "Node JS",
+      "Express JS",
       "MongoDB",
-      "Express",
-      "HTML",
-      "CSS",
-      "JavaScript",
+      "Socket.io",
+      "JWT",
+      "Bcrypt",
+      "Tailwind CSS",
     ],
     github: "https://github.com/saini27-dev",
   },
   {
     id: 1,
-    title: "GD-Connect",
+    title: "Movie Ticket Booking System",
     description:
-      "a real-time, multi-peer video and audio streaming platform using WebRTC, allowing 2–5 users to connect directly (peer-to-peer) for live group discussion practice.",
-    image: GDConnectLogo,
-    tags: ["React JS", "Next JS", "MongoDb", "JavaScript"],
+      "An interactive MERN movie booking system for exploring movies, selecting seats, and reserving tickets. It uses Socket.io for real-time seat updates and secure JWT REST APIs for users, movies, shows, and reservations.",
+    image: movieBookingLogo,
+    tags: [
+      "React JS",
+      "Node JS",
+      "Express JS",
+      "MongoDB",
+      "Socket.io",
+      "JWT",
+      "Bcrypt",
+    ],
     github: "https://github.com/saini27-dev",
   },
-
   {
     id: 2,
-    title: "Currency convertor",
+    title: "Smart Event Reminder",
     description:
-      "A basic currency convertor made in React js which can convert the value of one currency to another",
-    image: currencyConvertorLogo,
-    tags: ["JavaScript", "Chrome Extension", "HTML", "CSS"],
+      "A smart event reminder web application built for GDG Hackureaka that allows users to add tasks, receive automated reminders through scheduled background jobs, and track upcoming events from a simple dashboard.",
+    image: smartReminderLogo,
+    tags: [
+      "React JS",
+      "Node JS",
+      "Express JS",
+      "MongoDB",
+      "RESTful APIs",
+      "Scheduled Jobs",
+    ],
     github: "https://github.com/saini27-dev",
   },
 ];
