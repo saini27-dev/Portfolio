@@ -9,20 +9,39 @@ const Contact = () => {
 
   const sendEmail = (e) => {
     e.preventDefault();
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      const formData = new FormData(form.current);
+      const subject = encodeURIComponent(formData.get("subject"));
+      const body = encodeURIComponent(
+        `From: ${formData.get("user_name")} (${formData.get("user_email")})\n\n${formData.get("message")}`
+      );
+      window.location.href = `mailto:sourabhsaini2711@gmail.com?subject=${subject}&body=${body}`;
+      toast.info("Opening your email app to send this message.", {
+        position: "top-right",
+        autoClose: 3000,
+        theme: "dark",
+      });
+      return;
+    }
+
     setIsLoading(true);
 
     emailjs
       .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         form.current,
         {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+          publicKey,
         }
       )
       .then(
         () => {
-          form.current.reset(); // Reset form fields after sending
+          form.current.reset();
           setIsLoading(false);
           toast.success("Message sent successfully! ✅", {
             position: "top-right",
